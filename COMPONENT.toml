@@ -1,10 +1,10 @@
 [component]
 name = "SigmaOS-qos"
 tier = 2
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 license = "GPL-3.0-or-later"
-description = "SigmaOS SigmaOS-qos component"
+description = "Token-bucket policer and strict-priority/DRR schedulers for SigmaOS"
 upstream = []
 
 [contract]
@@ -12,6 +12,6 @@ provides = ["component"]
 depends_on = []
 
 [maturity]
-status = "Scaffold"
-test_evidence = "Compiles and passes AAA unit tests"
-next_milestone = "Hardware and runtime integration"
+status = "Beta"
+test_evidence = "16 tests green; CLI e2e verified for police + sp/drr schedule"
+next_milestone = "netlink/tc backend wiring, HTB classes, RED/CoDel AQM, FQ"

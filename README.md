@@ -1,29 +1,59 @@
 # SigmaOS-qos
 
-SigmaOS SigmaOS-qos component
+Token-bucket traffic policer and packet schedulers for SigmaOS —
+the mechanism half of `tc(8)`-style QoS (inspired by `tbf`, `prio`,
+and `drr` qdiscs).
 
 - **Category:** System Services
 - **Engine:** qos
-- **Tier:** 2
 - **Language:** Rust
-- **Provides:** component
+- **License:** GPL-3.0-or-later
+- **Provides:** `sigmaos-qos`
 
-Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
-multi-repository component ecosystem.
+## Features
+
+- `TokenBucket` — single-rate byte policer: rate + burst credit,
+  `allow()` verdicts, `time_to_conform()` estimation, monotonic-clock
+  safe refill capped at burst
+- `PacketQueue` — bounded FIFO counted in bytes and packets, with
+  `TailDrop`/`HeadDrop` policies and lifetime drop accounting
+- `StrictPriority` — strict-priority scheduler (class 0 = highest,
+  work-conserving)
+- `DrrScheduler` — deficit round-robin: per-class quantum with
+  carried-over deficits so variable-size packets stay fair
+- CLI `sigmaos_qos`: `police` (timestamped conform/exceed verdicts)
+  and `schedule` (`sp`/`drr` dequeue-order simulation), both with
+  `--json`
+
+## Scope note
+
+This is mechanism only — it does not program netlink, tc filters, or
+NIC rings. Callers feed it packets and act on verdicts; wiring it into
+a real qdisc backend is a later milestone.
 
 ## Build & Test
 
 ```sh
 cargo build
 cargo test
+cargo clippy --all-targets -- -D warnings
+cargo fmt --all -- --check
 ```
 
-## Contract
+## Usage
 
-This component declares its interface in `COMPONENT.toml`:
+```sh
+# Token-bucket policer over timestamped events (<time_ms> <size>)
+printf '0 1500\n500 800\n' | sigmaos_qos police --rate=1000000 --burst=1500
 
-- `provides` — capabilities other components may depend on
-- `depends_on` — component names this component requires
+# DRR scheduler simulation (<time_ms> <class> <size>)
+printf '0 0 500\n0 1 500\n' | sigmaos_qos schedule \
+    --algo=drr --classes=2 --quantum=1500 --queue-bytes=10000 --queue-packets=100
+
+# Strict priority: class 0 always drains first
+printf '0 1 500\n0 0 500\n' | sigmaos_qos schedule --algo=sp \
+    --classes=2 --quantum=1500 --queue-bytes=10000 --queue-packets=100
+```
 
 ## License
 
