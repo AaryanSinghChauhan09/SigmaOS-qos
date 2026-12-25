@@ -8,7 +8,7 @@ description = "Token-bucket policer and strict-priority/DRR schedulers for Sigma
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-qos"]
 depends_on = []
 
 [maturity]
