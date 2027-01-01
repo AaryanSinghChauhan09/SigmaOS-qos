@@ -23,3 +23,16 @@ Three small modules (`bucket`/`queue`/`scheduler`) behind one lib; schedulers ar
 ## 4. Honest limits & scope split
 
 Mechanism only — no netlink, tc filter, or driver integration yet; `schedule` simulates dequeue order for timestamped event batches (busy-link assumption), it does not model link rate or serialization delay. AQM (RED/CoDel) and HTB are future milestones.
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Beta`
+- **Next milestone:** netlink/tc backend wiring, HTB classes, RED/CoDel AQM, FQ
+- **Test evidence:** 16 tests green; CLI e2e verified for police + sp/drr schedule
+- Declared next milestone: netlink/tc backend wiring, HTB classes, RED/CoDel AQM, FQ
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
