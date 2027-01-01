@@ -8,19 +8,19 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-qos
 - **Description:** Token-bucket policer and strict-priority/DRR schedulers for SigmaOS
-- **Implementation:** Rust — 5 source file(s), ~902 LOC
+- **Implementation:** Rust — 5 source file(s), ~902 LOC + 1 shell script(s), ~78 LOC
 - **Language:** rust · **Maturity:** Beta
-- **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** chore: scaffold SigmaOS-qos component (2026-12-25)
-- **Working tree:** 9 uncommitted change(s)
+- **Tests:** no `tests/` dir · **CI workflows:** 2
+- **Last commit:** docs(wiki): add _Sidebar.md navigation generated from wiki pages (2027-01-01)
+- **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-qos.git
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
-- **Interconnect:** **MISSING** `tools-sigmaos.sh`
-- **Provides:** component
+- **Interconnect:** `tools-sigmaos.sh` present
+- **Provides:** sigmaos-qos
 - **Depends on:** —
 
 ## What's next
