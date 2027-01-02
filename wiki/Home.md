@@ -76,7 +76,7 @@ printf '0 1 500\n0 0 500\n' | sigmaos_qos schedule --algo=sp \
 
 ## License
 
-GPL-3.0-or-later — see [LICENSE](LICENSE).
+GPL-3.0-or-later — see [LICENSE](../LICENSE).
 
 ## See Also
 
