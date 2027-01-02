@@ -1,0 +1,1 @@
+**SigmaOS-qos** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-qos) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-qos/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
