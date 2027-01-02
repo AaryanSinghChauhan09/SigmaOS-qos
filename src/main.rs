@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! sigmaos-qos — CLI front-end for the QoS engine.
 //!
 //! Subcommands:
