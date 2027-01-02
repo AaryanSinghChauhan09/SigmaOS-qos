@@ -1,6 +1,7 @@
 ## SigmaOS-qos
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-qos — Development Plan
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-qos — Regression Matrix
 - [SIGMAOS-QOS_Wiki](SIGMAOS-QOS_Wiki.md) — SigmaOS-SigmaOS-qos Component Wiki
 
